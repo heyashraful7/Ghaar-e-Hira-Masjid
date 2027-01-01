@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d35">
+<title>Ghaar-e-Hira Masjid | Choto Alliya</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8fc;
+  color: #172b42;
+}
+
+header {
+  background: #071d35;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #b9d7f5;
+  margin-top: 8px;
+}
+
+nav {
+  background: #103b63;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 420px;
+  background: linear-gradient(145deg, #082642, #17618a);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero .moon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #d5e9fa;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: #d5b46a;
+  color: #071d35;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+section h2 {
+  color: #103b63;
+  margin-bottom: 18px;
+}
+
+section p {
+  line-height: 1.8;
+  color: #526477;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 450px;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #0000000d;
+}
+
+footer {
+  background: #071d35;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🕌 Ghaar-e-Hira Masjid</h1>
+  <p>Choto Alliya, Tamulpur, Assam</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#prayer">Prayer</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="moon">☪</div>
+  <h2>Welcome to Ghaar-e-Hira Masjid</h2>
+  <p>A place of prayer, peace, unity and community.</p>
+  <a href="#about" class="btn">Explore More</a>
+</div>
+
+<section id="about">
+  <h2>About Our Masjid</h2>
+  <div class="card">
+    <p>
+      Ghaar-e-Hira Masjid is a community mosque
+      located in Choto Alliya, Tamulpur, Assam.
+      Our aim is to provide a welcoming place
+      for worship, learning and community unity.
+    </p>
+  </div>
+</section>
+
+<section id="prayer">
+  <h2>Prayer Times</h2>
+  <div class="card">
+    <p>Prayer timings will be updated soon.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact & Location</h2>
+  <div class="card">
+    <p>Ghaar-e-Hira Masjid</p>
+    <p>Choto Alliya, Tamulpur, Assam, India</p>
+    <p>More contact information coming soon.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2027 Ghaar-e-Hira Masjid</p>
+  <p>Choto Alliya, Assam</p>
+</footer>
+
+<!-- Admin Login Section -->
+<section id="admin-login" class="card">
+  <h2>Website Admin</h2>
+  <p>Admin login to manage the masjid website.</p>
+  <button id="loginBtn">Login with Google</button>
+  <p id="loginStatus">Not logged in</p>
+  <button id="logoutBtn" hidden>Logout</button>
+</section>
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithRedirect,
+    getRedirectResult,
+    onAuthStateChanged,
+    signOut
+  } from
+    "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA6UYwU0cMUwd9JKsm3-paXSey_y8nEACk",
+    authDomain: "ghaar-e-hira-masjid.firebaseapp.com",
+    projectId: "ghaar-e-hira-masjid",
+    storageBucket: "ghaar-e-hira-masjid.firebasestorage.app",
+    messagingSenderId: "28590565485",
+    appId: "1:28590565485:web:c17d9f3b6d2cbb06747764",
+    measurementId: "G-V31FQ7RVMW"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  const adminEmail = "ashrafulhoque4525@gmail.com";
+
+  const status = document.getElementById("loginStatus");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  loginBtn.addEventListener("click", async () => {
+    try {
+      await signInWithRedirect(auth, provider);
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
+  getRedirectResult(auth).catch(error => {
+    status.textContent = error.message;
+  });
+
+  onAuthStateChanged(auth, user => {
+    if (user && user.email === adminEmail) {
+      status.textContent = "Admin logged in: " + user.email;
+      loginBtn.hidden = true;
+      logoutBtn.hidden = false;
+    } else if (user) {
+      status.textContent = "This Google account is not authorised.";
+      loginBtn.hidden = true;
+      logoutBtn.hidden = false;
+    } else {
+      status.textContent = "Not logged in";
+      loginBtn.hidden = false;
+      logoutBtn.hidden = true;
+    }
+  });
+
+  logoutBtn.addEventListener("click", () => {
+    signOut(auth);
+  });
+</script>
+
+</body>
+</html>
