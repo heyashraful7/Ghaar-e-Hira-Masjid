@@ -184,6 +184,7 @@ footer {
   <button id="logoutBtn" hidden>Logout</button>
 </section>
 
+
 <script type="module">
   import { initializeApp } from
     "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -191,8 +192,7 @@ footer {
   import {
     getAuth,
     GoogleAuthProvider,
-    signInWithRedirect,
-    getRedirectResult,
+    signInWithPopup,
     onAuthStateChanged,
     signOut
   } from
@@ -212,6 +212,10 @@ footer {
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
+  provider.setCustomParameters({
+    prompt: "select_account"
+  });
+
   const adminEmail = "ashrafulhoque4525@gmail.com";
 
   const status = document.getElementById("loginStatus");
@@ -220,14 +224,11 @@ footer {
 
   loginBtn.addEventListener("click", async () => {
     try {
-      await signInWithRedirect(auth, provider);
+      status.textContent = "Opening Google login...";
+      await signInWithPopup(auth, provider);
     } catch (error) {
-      status.textContent = error.message;
+      status.textContent = "Login error: " + error.code;
     }
-  });
-
-  getRedirectResult(auth).catch(error => {
-    status.textContent = error.message;
   });
 
   onAuthStateChanged(auth, user => {
@@ -246,10 +247,11 @@ footer {
     }
   });
 
-  logoutBtn.addEventListener("click", () => {
-    signOut(auth);
+  logoutBtn.addEventListener("click", async () => {
+    await signOut(auth);
   });
 </script>
+
 
 </body>
 </html>
