@@ -8,50 +8,198 @@
 <title>Ghaar-e-Hira Masjid | Choto Alliya</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+
 :root{
---bg:#f4f7fb;--surface:#fff;--text:#172b42;
---muted:#526477;--navy:#071d35;--blue:#103b63;--gold:#d5b46a
+  --bg:#f5f8fc;
+  --surface:#fff;
+  --text:#172b42;
+  --muted:#526477;
+  --navy:#071d35;
+  --blue:#103b63;
+  --gold:#d5b46a;
 }
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
-body.dark{--bg:#101923;--surface:#1b2938;--text:#edf3fa;--muted:#b5c2d0}
-header{background:var(--navy);color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.header-brand{display:flex;align-items:center;gap:12px}
-.header-brand img{width:52px;height:52px;object-fit:cover;border-radius:50%;background:white}
-header h1{font-size:20px}
-header p{font-size:13px;color:#b9d7f5;margin-top:5px}
-.menu-btn{background:var(--gold);color:var(--navy);border:0;padding:9px 14px;border-radius:8px;font-size:22px;cursor:pointer}
-.main-menu{background:var(--blue);padding:10px}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
+}
+
+body.dark{
+  --bg:#101923;
+  --surface:#1b2938;
+  --text:#edf3fa;
+  --muted:#b5c2d0;
+}
+
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.header-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.header-brand img{
+  width:55px;
+  height:55px;
+  object-fit:contain;
+  border-radius:50%;
+}
+
+header h1{font-size:21px}
+header p{color:#b9d7f5;margin-top:5px;font-size:13px}
+
+.menu-btn{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:10px 15px;
+  border-radius:8px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.main-menu{
+  background:var(--blue);
+  padding:12px;
+  border-top:1px solid var(--gold);
+}
+
 .main-menu[hidden]{display:none}
-.main-menu a,.main-menu button{display:block;width:100%;padding:12px;color:white;text-decoration:none;background:none;border:0;border-bottom:1px solid #ffffff22;text-align:left;font-size:15px;cursor:pointer}
-.hero{min-height:390px;background:linear-gradient(145deg,#082642,#17618a);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 20px}
-.moon{font-size:65px;margin-bottom:18px}
-.hero h2{font-size:29px;margin-bottom:14px}
+
+.main-menu a,.main-menu button{
+  display:block;
+  width:100%;
+  padding:12px;
+  color:white;
+  text-decoration:none;
+  background:none;
+  border:0;
+  border-bottom:1px solid #ffffff22;
+  text-align:left;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.main-menu a:hover,.main-menu button:hover{color:var(--gold)}
+
+.hero{
+  min-height:420px;
+  background:linear-gradient(145deg,#082642,#17618a);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px 20px;
+}
+
+.moon{font-size:65px;margin-bottom:20px}
+.hero h2{font-size:30px;margin-bottom:15px}
 .hero p{line-height:1.7;color:#d5e9fa}
-.btn{display:inline-block;margin-top:22px;padding:13px 24px;background:var(--gold);color:var(--navy);border-radius:30px;text-decoration:none;font-weight:bold}
-section{padding:38px 16px;text-align:center}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:13px 25px;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+section{padding:40px 18px;text-align:center}
 section h2{color:var(--gold);margin-bottom:20px}
-.card{background:var(--surface);color:var(--text);padding:22px;margin:14px auto;max-width:560px;border-radius:14px;box-shadow:0 4px 18px #0000000d}
+
+.card{
+  background:var(--surface);
+  color:var(--text);
+  padding:24px;
+  margin:15px auto;
+  max-width:520px;
+  border-radius:15px;
+  box-shadow:0 4px 18px #0000000d;
+}
+
 .card p{line-height:1.8;color:var(--muted)}
-.committee{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.committee .card{flex:1;min-width:210px;max-width:270px}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #aab7c5;border-radius:8px;background:var(--surface);color:var(--text);font-size:15px}
-textarea{min-height:85px;resize:vertical}
-.action-btn{background:var(--blue);color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer;margin:5px 3px}
-.action-btn:disabled{opacity:.4;cursor:not-allowed}
+
+.committee{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.committee .card{flex:1;min-width:220px;max-width:280px}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #aab7c5;
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:15px;
+}
+
+textarea{min-height:90px;resize:vertical}
+
+.action-btn{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
 .delete-btn{background:#b3261e}
-.item{border-bottom:1px solid #8885;padding:13px 0;text-align:left;overflow-wrap:anywhere}
-.pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px;flex-wrap:wrap}
-.page-info{font-size:13px;color:var(--muted)}
-.contact-link{display:inline-block;margin:8px;padding:11px 16px;border-radius:8px;background:var(--blue);color:white;text-decoration:none}
-.status{font-size:14px;margin-top:9px;overflow-wrap:anywhere}
-footer{background:var(--navy);color:white;text-align:center;padding:24px 12px;line-height:1.9}
+
+.contact-link{
+  display:inline-block;
+  margin:8px;
+  padding:11px 16px;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+}
+
+.item{
+  border-bottom:1px solid #8885;
+  padding:12px 0;
+  text-align:left;
+}
+
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  line-height:1.9;
+}
+
 footer a{color:var(--gold);text-decoration:none}
-[hidden]{display:none!important}
+
 @media(max-width:500px){
-header h1{font-size:17px}
-.header-brand img{width:44px;height:44px}
-.hero h2{font-size:24px}
+  header h1{font-size:17px}
+  .header-brand img{width:45px;height:45px}
+  .hero h2{font-size:25px}
 }
 </style>
 </head>
@@ -59,198 +207,223 @@ header h1{font-size:17px}
 <body>
 
 <header>
-<div class="header-brand">
-<img id="siteLogo" src="file_00000000ab9c920bbab55748270bf584.png" alt="Masjid Logo">
-<div>
-<h1>Ghaar-e-Hira Masjid</h1>
-<p>Choto Alliya, Tamulpur, Assam</p>
-</div>
-</div>
-<button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+  <div class="header-brand">
+    <img src="file_00000000ab9c920bbab55748270bf584.png"
+         alt="Ghaar-e-Hira Masjid Logo">
+    <div>
+      <h1>Ghaar-e-Hira Masjid</h1>
+      <p>Choto Alliya, Tamulpur, Assam</p>
+    </div>
+  </div>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
 </header>
 
 <nav id="mainMenu" class="main-menu" hidden>
-<a href="#home">Home</a>
-<a href="#about">About Masjid</a>
-<a href="#prayer">Prayer Times</a>
-<a href="#donations">Donations</a>
-<a href="#expenses">Expenses</a>
-<a href="#announcements">Announcements</a>
-<a href="#committee">Committee</a>
-<a href="#feedback">Feedback</a>
-<a href="#contact">Contact</a>
-<a href="#admin-login">Admin Login</a>
-<button id="themeBtn" type="button">🌙 Dark Mode</button>
+  <a href="#home">Home</a>
+  <a href="#about">About Masjid</a>
+  <a href="#prayer">Prayer Times</a>
+  <a href="#donations">Donations</a>
+  <a href="#committee">Committee</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#contact">Contact</a>
+  <a href="#admin-login">Admin Login</a>
+  <button id="themeBtn" type="button">🌙 Dark Mode</button>
 </nav>
 
 <div class="hero" id="home">
-<div class="moon">☪</div>
-<h2>Welcome to Ghaar-e-Hira Masjid</h2>
-<p>A place of prayer, peace, unity and community.</p>
-<a href="#about" class="btn">Explore More</a>
+  <div class="moon">☪</div>
+  <h2>Welcome to Ghaar-e-Hira Masjid</h2>
+  <p>A place of prayer, peace, unity and community.</p>
+  <a href="#about" class="btn">Explore More</a>
 </div>
 
 <section id="about">
-<h2>About Our Masjid</h2>
-<div class="card">
-<p>Ghaar-e-Hira Masjid is a community mosque located in Choto Alliya, Tamulpur, Assam. Our aim is to provide a welcoming place for worship, learning and community unity.</p>
-</div>
+  <h2>About Our Masjid</h2>
+  <div class="card">
+    <p>
+      Ghaar-e-Hira Masjid is a community mosque located
+      in Choto Alliya, Tamulpur, Assam. Our aim is to
+      provide a welcoming place for worship, learning
+      and community unity.
+    </p>
+  </div>
 </section>
 
 <section id="prayer">
-<h2>Prayer Times</h2>
-<div class="card"><p>Prayer timings will be updated soon.</p></div>
+  <h2>Prayer Times</h2>
+  <div class="card">
+    <p>Prayer timings will be updated soon.</p>
+  </div>
 </section>
 
 <section id="committee">
-<h2>Masjid Committee</h2>
-<div class="committee">
-<div class="card"><h3>President</h3><p>Fulsan Ali</p></div>
-<div class="card"><h3>Masjid Secretary</h3><p>Fakaruddin Ali Ahmad</p></div>
-</div>
+  <h2>Masjid Committee</h2>
+  <div class="committee">
+    <div class="card">
+      <h3>President</h3>
+      <p>Fulsan Ali</p>
+    </div>
+    <div class="card">
+      <h3>Masjid Secretary</h3>
+      <p>Fakaruddin Ali Ahmad</p>
+    </div>
+  </div>
 </section>
 
 <section id="donations">
-<h2>Masjid Donations</h2>
-<div class="card">
-<h3>Total Donations</h3>
-<h2 id="totalDonations">₹0</h2>
-<div id="publicDonorList">Loading donations...</div>
-</div>
+  <h2>Masjid Donations</h2>
+  <div class="card">
+    <h3>Total Donations</h3>
+    <h2 id="totalDonations">₹0</h2>
+    <div id="publicDonorList">
+      <p>Donation records will appear here.</p>
+    </div>
+  </div>
 </section>
 
 <section id="expenses">
-<h2>Masjid Expenses</h2>
-<div class="card" id="publicExpenseList">Loading expenses...</div>
-</section>
-
-<section id="announcements">
-<h2>Announcements</h2>
-<div class="card" id="publicAnnouncementList">Loading announcements...</div>
+  <h2>Masjid Expenses</h2>
+  <div class="card">
+    <p>Expense records will be updated here.</p>
+  </div>
 </section>
 
 <section id="gallery">
-<h2>Masjid Gallery</h2>
-<div class="card"><p>Construction and activity photos will be added here.</p></div>
+  <h2>Masjid Gallery</h2>
+  <div class="card">
+    <p>Construction and activity photos will be added here.</p>
+  </div>
+</section>
+
+<section id="announcements">
+  <h2>Announcements</h2>
+  <div class="card">
+    <p>Masjid announcements will appear here.</p>
+  </div>
 </section>
 
 <section id="feedback">
-<h2>Public Feedback</h2>
-<div class="card">
-<p>Share your suggestions or messages with the masjid committee.</p>
-<form id="feedbackForm">
-<input id="feedbackName" placeholder="Your Name" maxlength="60" required>
-<textarea id="feedbackMessage" placeholder="Write your feedback..." maxlength="1000" required></textarea>
-<button class="action-btn" type="submit">Send Feedback</button>
-</form>
-<p id="feedbackStatus" class="status"></p>
-</div>
+  <h2>Public Feedback</h2>
+  <div class="card">
+    <p>Share your suggestions or messages with the masjid committee.</p>
+
+    <form id="feedbackForm">
+      <input id="feedbackName" type="text"
+        placeholder="Your Name" maxlength="60" required>
+
+      <textarea id="feedbackMessage"
+        placeholder="Write your feedback or message..."
+        maxlength="1000" required></textarea>
+
+      <button class="action-btn" type="submit">Send Feedback</button>
+    </form>
+    <p id="feedbackStatus"></p>
+  </div>
 </section>
 
 <section id="contact">
-<h2>Contact & Location</h2>
-<div class="card">
-<h3>Ghaar-e-Hira Masjid</h3>
-<p>Choto Alliya, Tamulpur, Assam, India</p>
-<a class="contact-link" href="mailto:ashrafulhoque4525@gmail.com">✉ Gmail</a>
-<a class="contact-link" href="https://wa.me/919101124551" target="_blank" rel="noopener">WhatsApp</a>
-</div>
+  <h2>Contact & Location</h2>
+  <div class="card">
+    <h3>Ghaar-e-Hira Masjid</h3>
+    <p>Choto Alliya, Tamulpur, Assam, India</p>
+
+    <a class="contact-link"
+       href="mailto:ashrafulhoque4525@gmail.com">
+       ✉ Gmail
+    </a>
+
+    <a class="contact-link"
+       href="https://wa.me/919101124551"
+       target="_blank" rel="noopener">
+       WhatsApp
+    </a>
+  </div>
 </section>
 
 <section id="admin-login">
-<div class="card">
-<h2>Website Admin</h2>
-<p>Admin login to manage the masjid website.</p>
-<button id="loginBtn" class="action-btn" type="button">Login with Google</button>
-<p id="loginStatus" class="status">Not logged in</p>
-<button id="logoutBtn" class="action-btn" type="button" hidden>Logout</button>
-</div>
+  <div class="card">
+    <h2>Website Admin</h2>
+    <p>Admin login to manage the masjid website.</p>
+    <button id="loginBtn" class="action-btn">Login with Google</button>
+    <p id="loginStatus">Not logged in</p>
+    <button id="logoutBtn" class="action-btn" hidden>Logout</button>
+  </div>
 </section>
 
 <section id="admin-dashboard" hidden>
-<h2>Masjid Admin Dashboard</h2>
-<p>Welcome to Ghaar-e-Hira Masjid Management</p>
+  <h2>Masjid Admin Dashboard</h2>
+  <p>Welcome to Ghaar-e-Hira Masjid Management</p>
 
-<div class="card">
-<h3>Add Donation</h3>
-<form id="donorForm">
-<input id="donorName" placeholder="Donor Name" maxlength="100" required>
-<input id="donorAmount" type="number" placeholder="Donation Amount (₹)" min="1" required>
-<textarea id="donorDetails" placeholder="What did the donor give?" maxlength="500" required></textarea>
-<button class="action-btn" type="submit">Add Donor</button>
-</form>
-<p id="donorStatus" class="status"></p>
-</div>
+  <div class="card">
+    <h3>Add Donation</h3>
+    <form id="donorForm">
+      <input id="donorName" type="text"
+        placeholder="Donor Name" maxlength="100" required>
 
-<div class="card">
-<h3>Manage Donations</h3>
-<div id="donorList"></div>
-</div>
+      <input id="donorAmount" type="number"
+        placeholder="Donation Amount (₹)" min="1" required>
 
-<div class="card">
-<h3>Add Masjid Expense</h3>
-<form id="expenseForm">
-<input id="expenseTitle" placeholder="Expense title" maxlength="100" required>
-<input id="expenseAmount" type="number" placeholder="Expense amount (₹)" min="1" required>
-<textarea id="expenseDetails" placeholder="Expense details..." maxlength="1000" required></textarea>
-<button class="action-btn" type="submit">Publish Expense</button>
-</form>
-<p id="expenseStatus" class="status"></p>
-<h3>Manage Expenses</h3>
-<div id="adminExpenseList"></div>
-</div>
+      <textarea id="donorDetails"
+        placeholder="What did the donor give to the masjid? (e.g. cement, bricks, cash...)"
+        maxlength="500" required></textarea>
 
-<div class="card">
-<h3>Announcements</h3>
-<form id="announcementForm">
-<input id="announcementTitle" placeholder="Announcement title" maxlength="120" required>
-<textarea id="announcementMessage" placeholder="Write announcement..." maxlength="1500" required></textarea>
-<button class="action-btn" type="submit">Publish Announcement</button>
-</form>
-<p id="announcementStatus" class="status"></p>
-<h3>Manage Announcements</h3>
-<div id="adminAnnouncementList"></div>
-</div>
+      <button class="action-btn" type="submit">Add Donor</button>
+    </form>
+    <p id="donorStatus"></p>
+  </div>
 
-<div class="card">
-<h3>Change Website Profile Picture</h3>
-<p>Paste a publicly accessible HTTPS image URL.</p>
-<input id="logoUrl" type="url" placeholder="https://example.com/logo.png">
-<button id="saveLogoBtn" class="action-btn" type="button">Save Website Logo</button>
-<button id="resetLogoBtn" class="action-btn delete-btn" type="button">Restore Original Logo</button>
-<p id="logoStatus" class="status"></p>
-</div>
+  <div class="card">
+    <h3>Manage Donations</h3>
+    <div id="donorList"></div>
+  </div>
 
-<div class="card">
-<h3>Feedback Messages</h3>
-<div id="adminFeedbackList">Loading feedback...</div>
-</div>
+  <div class="card">
+    <h3>Feedback Messages</h3>
+    <div id="adminFeedbackList">
+      <p>Feedback messages will appear here.</p>
+    </div>
+  </div>
 
-<div class="card">
-<h3>Gallery</h3>
-<p>Photo upload is currently disabled.</p>
-</div>
+  <div class="card">
+    <h3>Expenses</h3>
+    <p>Expense management can be added here.</p>
+  </div>
+
+  <div class="card">
+    <h3>Gallery</h3>
+    <p>Photo upload is currently disabled.</p>
+  </div>
+
+  <div class="card">
+    <h3>Announcements</h3>
+    <p>Announcement management can be added here.</p>
+  </div>
 </section>
 
 <footer>
-<p>© 2027 Ghaar-e-Hira Masjid</p>
-<p>Choto Alliya, Assam</p>
-<p>Website created by Ashraful Hoque</p>
-<p>Instagram: <a href="https://www.instagram.com/heyashiq7/" target="_blank" rel="noopener">@heyashiq7</a></p>
+  <p>© 2027 Ghaar-e-Hira Masjid</p>
+  <p>Choto Alliya, Assam</p>
+  <p>
+    Website created by Ashraful Hoque
+  </p>
+  <p>
+    Instagram:
+    <a href="https://www.instagram.com/heyashiq7/"
+       target="_blank" rel="noopener">@heyashiq7</a>
+  </p>
 </footer>
 
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
   getFirestore,
@@ -259,11 +432,10 @@ import {
   getDocs,
   deleteDoc,
   doc,
-  setDoc,
-  getDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+  serverTimestamp,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA6UYwU0cMUwd9JKsm3-paXSey_y8nEACk",
@@ -275,672 +447,274 @@ const firebaseConfig = {
   measurementId: "G-V31FQ7RVMW"
 };
 
-const ADMIN_EMAIL = "ashrafulhoque4525@gmail.com";
-
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
+const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-provider.setCustomParameters({
-  prompt: "select_account"
-});
+provider.setCustomParameters({prompt:"select_account"});
 
+const adminEmail = "ashrafulhoque4525@gmail.com";
 
-// ELEMENT SHORTCUT
-const el = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
+const menuBtn = $("menuBtn");
+const mainMenu = $("mainMenu");
+const themeBtn = $("themeBtn");
+const dashboard = $("admin-dashboard");
+const loginBtn = $("loginBtn");
+const logoutBtn = $("logoutBtn");
+const status = $("loginStatus");
 
-// MENU
-const menuBtn = el("menuBtn");
-const navLinks = el("navLinks");
+let isAdmin = false;
 
-menuBtn?.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
-});
-
-navLinks?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("show");
-  });
-});
-
-
-// DARK / LIGHT THEME
-const themeBtn = el("themeBtn");
-
-function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-  themeBtn.textContent = theme === "dark"
-    ? "☀️ Light Mode"
-    : "🌙 Dark Mode";
-
-  localStorage.setItem("ghaarTheme", theme);
+function safeText(value){
+  return String(value ?? "");
 }
 
-applyTheme(localStorage.getItem("ghaarTheme") || "light");
-
-themeBtn.addEventListener("click", () => {
-  const newTheme = document.body.classList.contains("dark")
-    ? "light"
-    : "dark";
-
-  applyTheme(newTheme);
-});
-
-
-// ADMIN LOGIN
-const loginBtn = el("loginBtn");
-const logoutBtn = el("logoutBtn");
-const loginStatus = el("loginStatus");
-const adminDashboard = el("adminDashboard");
-
-loginBtn.addEventListener("click", async () => {
-  try {
-    loginStatus.textContent = "Opening Google login...";
-    await signInWithRedirect(auth, provider);
-  } catch (error) {
-    loginStatus.textContent = "Login error: " + error.message;
-  }
-});
-
-getRedirectResult(auth).catch(error => {
-  loginStatus.textContent = "Login error: " + error.message;
-});
-
-logoutBtn.addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    loginStatus.textContent = "Logged out successfully.";
-  } catch (error) {
-    loginStatus.textContent = error.message;
-  }
-});
-
-
-// ADMIN CHECK
-function isAdmin(user) {
-  return !!user &&
-    user.email === ADMIN_EMAIL &&
-    user.emailVerified === true;
+function applyTheme(theme){
+  document.body.classList.toggle("dark",theme==="dark");
+  themeBtn.textContent = theme==="dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  localStorage.setItem("masjidTheme",theme);
 }
 
+applyTheme(localStorage.getItem("masjidTheme") || "light");
 
+themeBtn.addEventListener("click",()=>{
+  applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+});
 
-// ===============================
-// DONATIONS
-// ===============================
+menuBtn.addEventListener("click",()=>{
+  mainMenu.hidden = !mainMenu.hidden;
+});
 
-const donorForm = el("donorForm");
-const donorStatus = el("donorStatus");
-const donorList = el("donorList");
+mainMenu.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>mainMenu.hidden=true);
+});
 
-let donations = [];
-let donorPage = 1;
-const perPage = 5;
-
-donorForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const name = el("donorName").value.trim();
-  const amount = Number(el("donorAmount").value);
-  const details = el("donorDetails").value.trim();
-
-  if (!name || !Number.isFinite(amount) || amount <= 0) {
-    donorStatus.textContent = "Please enter valid donor details.";
-    return;
-  }
-
-  try {
-    donorStatus.textContent = "Saving donation...";
-
-    await addDoc(collection(db, "donations"), {
-      name,
-      amount,
-      details,
-      createdAt: serverTimestamp()
-    });
-
-    donorForm.reset();
-    donorStatus.textContent = "Donation added successfully.";
-    donorPage = 1;
-    await loadDonations();
-
-  } catch (error) {
-    donorStatus.textContent = "Error: " + error.message;
+loginBtn.addEventListener("click",async()=>{
+  try{
+    status.textContent="Opening Google login...";
+    await signInWithPopup(auth,provider);
+  }catch(error){
+    status.textContent="Login error: "+error.code;
   }
 });
 
+logoutBtn.addEventListener("click",async()=>{
+  await signOut(auth);
+});
 
-async function loadDonations() {
-  try {
-    const snapshot = await getDocs(collection(db, "donations"));
+async function loadDonations(){
+  const publicList = $("publicDonorList");
+  const adminList = $("donorList");
 
-    donations = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+  publicList.innerHTML="";
+  adminList.innerHTML="";
 
-    donations.sort((a, b) => {
-      const ta = a.createdAt?.toMillis?.() || 0;
-      const tb = b.createdAt?.toMillis?.() || 0;
-      return tb - ta;
-    });
-
-    const total = donations.reduce(
-      (sum, item) => sum + (Number(item.amount) || 0), 0
+  try{
+    const snapshot = await getDocs(
+      query(collection(db,"donations"),orderBy("createdAt","desc"))
     );
 
-    el("totalDonation").textContent =
-      "₹" + total.toLocaleString("en-IN");
+    let total=0;
 
-    renderDonations();
+    if(snapshot.empty){
+      publicList.textContent="No donation records yet.";
+      adminList.textContent="No donor records yet.";
+    }
 
-  } catch (error) {
-    donorList.textContent = "Could not load donations: " + error.message;
-  }
-}
+    snapshot.forEach(docSnap=>{
+      const donor=docSnap.data();
+      const amount=Number(donor.amount)||0;
+      total+=amount;
 
+      const publicItem=document.createElement("div");
+      publicItem.className="item";
 
-function renderDonations() {
-  donorList.innerHTML = "";
+      const publicName=document.createElement("strong");
+      publicName.textContent=safeText(donor.name);
 
-  if (!donations.length) {
-    donorList.textContent = "No donations recorded yet.";
-    return;
-  }
+      const publicAmount=document.createElement("p");
+      publicAmount.textContent="Amount: ₹"+amount;
 
-  const totalPages = Math.ceil(donations.length / perPage);
-  donorPage = Math.min(donorPage, totalPages);
+      const publicDetails=document.createElement("p");
+      publicDetails.textContent=safeText(donor.details);
 
-  const start = (donorPage - 1) * perPage;
-  const current = donations.slice(start, start + perPage);
+      publicItem.append(publicName,publicAmount,publicDetails);
+      publicList.appendChild(publicItem);
 
-  current.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "record-card";
+      if(isAdmin){
+        const adminItem=document.createElement("div");
+        adminItem.className="item";
 
-    const heading = document.createElement("h3");
-    heading.textContent = item.name || "Donor";
+        const info=document.createElement("p");
+        info.textContent=safeText(donor.name)+" — ₹"+amount+
+          " — "+safeText(donor.details);
 
-    const amount = document.createElement("p");
-    amount.textContent = "Amount: ₹" +
-      (Number(item.amount) || 0).toLocaleString("en-IN");
+        const deleteBtn=document.createElement("button");
+        deleteBtn.className="action-btn delete-btn";
+        deleteBtn.textContent="Delete";
+        deleteBtn.addEventListener("click",async()=>{
+          if(confirm("Delete this donation record?")){
+            await deleteDoc(doc(db,"donations",docSnap.id));
+            loadDonations();
+          }
+        });
 
-    const details = document.createElement("p");
-    details.textContent = item.details || "";
-
-    card.append(heading, amount, details);
-    donorList.appendChild(card);
-  });
-
-  const controls = document.createElement("div");
-  controls.className = "pagination";
-
-  const previous = document.createElement("button");
-  previous.textContent = "Previous";
-  previous.disabled = donorPage === 1;
-  previous.onclick = () => {
-    donorPage--;
-    renderDonations();
-  };
-
-  const pageText = document.createElement("span");
-  pageText.textContent = `Page ${donorPage} of ${totalPages}`;
-
-  const next = document.createElement("button");
-  next.textContent = "Next";
-  next.disabled = donorPage === totalPages;
-  next.onclick = () => {
-    donorPage++;
-    renderDonations();
-  };
-
-  controls.append(previous, pageText, next);
-  donorList.appendChild(controls);
-}
-
-
-// ADMIN DONATION LIST
-async function renderAdminDonations() {
-  const container = el("adminDonorList");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  donations.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "record-card";
-
-    const info = document.createElement("p");
-    info.textContent =
-      `${item.name || "Donor"} — ₹${Number(item.amount) || 0}`;
-
-    const remove = document.createElement("button");
-    remove.textContent = "Delete";
-    remove.onclick = async () => {
-      if (!confirm("Delete this donation?")) return;
-
-      try {
-        await deleteDoc(doc(db, "donations", item.id));
-        await loadDonations();
-        renderAdminDonations();
-      } catch (error) {
-        alert(error.message);
+        adminItem.append(info,deleteBtn);
+        adminList.appendChild(adminItem);
       }
-    };
+    });
 
-    card.append(info, remove);
-    container.appendChild(card);
-  });
+    $("totalDonations").textContent="₹"+total.toLocaleString("en-IN");
+
+  }catch(error){
+    publicList.textContent="Unable to load donation records.";
+    if(isAdmin) adminList.textContent=error.message;
+  }
 }
 
-
-// ===============================
-// EXPENSES
-// ===============================
-
-const expenseForm = el("expenseForm");
-const expenseStatus = el("expenseStatus");
-
-let expenses = [];
-
-expenseForm.addEventListener("submit", async (e) => {
+$("donorForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  const title = el("expenseTitle").value.trim();
-  const amount = Number(el("expenseAmount").value);
-  const details = el("expenseDetails").value.trim();
-
-  if (!title || !Number.isFinite(amount) || amount <= 0) {
-    expenseStatus.textContent = "Enter valid expense details.";
+  if(!isAdmin){
+    alert("Admin access required.");
     return;
   }
 
-  try {
-    expenseStatus.textContent = "Saving expense...";
+  const name=$("donorName").value.trim();
+  const amount=Number($("donorAmount").value);
+  const details=$("donorDetails").value.trim();
 
-    await addDoc(collection(db, "expenses"), {
-      title,
+  if(!name || !details || !Number.isFinite(amount) || amount<=0){
+    alert("Please enter valid donation details.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"donations"),{
+      name,
       amount,
       details,
-      createdAt: serverTimestamp()
+      createdAt:serverTimestamp()
     });
 
-    expenseForm.reset();
-    expenseStatus.textContent = "Expense added successfully.";
-    await loadExpenses();
+    $("donorForm").reset();
+    $("donorStatus").textContent="Donation added successfully!";
+    await loadDonations();
 
-  } catch (error) {
-    expenseStatus.textContent = "Error: " + error.message;
+  }catch(error){
+    $("donorStatus").textContent="Error: "+error.message;
   }
 });
 
-
-async function loadExpenses() {
-  const publicList = el("expenseList");
-  const adminList = el("adminExpenseList");
-
-  try {
-    const snapshot = await getDocs(collection(db, "expenses"));
-
-    expenses = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    expenses.sort((a, b) => {
-      const ta = a.createdAt?.toMillis?.() || 0;
-      const tb = b.createdAt?.toMillis?.() || 0;
-      return tb - ta;
-    });
-
-    publicList.innerHTML = "";
-    adminList.innerHTML = "";
-
-    if (!expenses.length) {
-      publicList.textContent = "No expenses recorded yet.";
-    }
-
-    expenses.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "record-card";
-
-      const heading = document.createElement("h3");
-      heading.textContent = item.title || "Expense";
-
-      const amount = document.createElement("p");
-      amount.textContent = "Amount: ₹" +
-        (Number(item.amount) || 0).toLocaleString("en-IN");
-
-      const details = document.createElement("p");
-      details.textContent = item.details || "";
-
-      card.append(heading, amount, details);
-      publicList.appendChild(card);
-
-      const adminCard = card.cloneNode(true);
-      const remove = document.createElement("button");
-      remove.textContent = "Delete";
-
-      remove.onclick = async () => {
-        if (!confirm("Delete this expense?")) return;
-
-        try {
-          await deleteDoc(doc(db, "expenses", item.id));
-          await loadExpenses();
-        } catch (error) {
-          alert(error.message);
-        }
-      };
-
-      adminCard.appendChild(remove);
-      adminList.appendChild(adminCard);
-    });
-
-  } catch (error) {
-    publicList.textContent = "Could not load expenses: " + error.message;
-  }
-}
-
-
-// ===============================
-// ANNOUNCEMENTS
-// ===============================
-
-const announcementForm = el("announcementForm");
-const announcementStatus = el("announcementStatus");
-
-let announcements = [];
-
-announcementForm.addEventListener("submit", async (e) => {
+$("feedbackForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  const title = el("announcementTitle").value.trim();
-  const message = el("announcementMessage").value.trim();
+  const name=$("feedbackName").value.trim();
+  const message=$("feedbackMessage").value.trim();
 
-  if (!title || !message) {
-    announcementStatus.textContent = "Enter title and message.";
-    return;
-  }
+  if(!name || !message) return;
 
-  try {
-    announcementStatus.textContent = "Publishing...";
+  const feedbackStatus=$("feedbackStatus");
+  feedbackStatus.textContent="Sending...";
 
-    await addDoc(collection(db, "updates"), {
-      title,
-      message,
-      createdAt: serverTimestamp()
-    });
-
-    announcementForm.reset();
-    announcementStatus.textContent = "Announcement published.";
-    await loadAnnouncements();
-
-  } catch (error) {
-    announcementStatus.textContent = "Error: " + error.message;
-  }
-});
-
-
-async function loadAnnouncements() {
-  const publicList = el("announcementList");
-  const adminList = el("adminAnnouncementList");
-
-  try {
-    const snapshot = await getDocs(collection(db, "updates"));
-
-    announcements = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    announcements.sort((a, b) => {
-      const ta = a.createdAt?.toMillis?.() || 0;
-      const tb = b.createdAt?.toMillis?.() || 0;
-      return tb - ta;
-    });
-
-    publicList.innerHTML = "";
-    adminList.innerHTML = "";
-
-    if (!announcements.length) {
-      publicList.textContent = "No announcements yet.";
-    }
-
-    announcements.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "record-card";
-
-      const heading = document.createElement("h3");
-      heading.textContent = item.title || "Announcement";
-
-      const message = document.createElement("p");
-      message.textContent = item.message || "";
-
-      card.append(heading, message);
-      publicList.appendChild(card);
-
-      const adminCard = card.cloneNode(true);
-      const remove = document.createElement("button");
-      remove.textContent = "Delete";
-
-      remove.onclick = async () => {
-        if (!confirm("Delete this announcement?")) return;
-
-        try {
-          await deleteDoc(doc(db, "updates", item.id));
-          await loadAnnouncements();
-        } catch (error) {
-          alert(error.message);
-        }
-      };
-
-      adminCard.appendChild(remove);
-      adminList.appendChild(adminCard);
-    });
-
-  } catch (error) {
-    publicList.textContent =
-      "Could not load announcements: " + error.message;
-  }
-}
-
-
-
-// ===============================
-// WEBSITE LOGO
-// ===============================
-
-const logoImage = el("siteLogo");
-const logoUrlInput = el("logoUrl");
-const logoStatus = el("logoStatus");
-
-const defaultLogo = "file_00000000ab9c920bbab55748270bf584.png";
-
-async function loadLogo() {
-  try {
-    const snap = await getDoc(doc(db, "settings", "website"));
-
-    if (snap.exists() && snap.data().logoUrl) {
-      logoImage.src = snap.data().logoUrl;
-      logoUrlInput.value = snap.data().logoUrl;
-    } else {
-      logoImage.src = defaultLogo;
-    }
-  } catch (error) {
-    console.error("Logo loading error:", error);
-  }
-}
-
-el("saveLogoBtn").addEventListener("click", async () => {
-  const url = logoUrlInput.value.trim();
-
-  if (!url.startsWith("https://")) {
-    logoStatus.textContent = "Please enter a valid HTTPS image URL.";
-    return;
-  }
-
-  try {
-    await setDoc(doc(db, "settings", "website"), {
-      logoUrl: url
-    }, { merge: true });
-
-    logoImage.src = url;
-    logoStatus.textContent = "Logo updated successfully.";
-  } catch (error) {
-    logoStatus.textContent = "Error: " + error.message;
-  }
-});
-
-el("resetLogoBtn").addEventListener("click", async () => {
-  try {
-    await setDoc(doc(db, "settings", "website"), {
-      logoUrl: ""
-    }, { merge: true });
-
-    logoImage.src = defaultLogo;
-    logoUrlInput.value = "";
-    logoStatus.textContent = "Default logo restored.";
-  } catch (error) {
-    logoStatus.textContent = "Error: " + error.message;
-  }
-});
-
-
-// ===============================
-// PUBLIC FEEDBACK
-// ===============================
-
-const feedbackForm = el("feedbackForm");
-const feedbackStatus = el("feedbackStatus");
-
-feedbackForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const name = el("feedbackName").value.trim();
-  const message = el("feedbackMessage").value.trim();
-
-  if (!name || !message) {
-    feedbackStatus.textContent = "Please fill in all fields.";
-    return;
-  }
-
-  try {
-    feedbackStatus.textContent = "Sending feedback...";
-
-    await addDoc(collection(db, "feedback"), {
+  try{
+    await addDoc(collection(db,"feedback"),{
       name,
       message,
-      createdAt: serverTimestamp()
+      createdAt:serverTimestamp()
     });
 
-    feedbackForm.reset();
-    feedbackStatus.textContent = "Thank you! Feedback submitted.";
-  } catch (error) {
-    feedbackStatus.textContent = "Error: " + error.message;
+    $("feedbackForm").reset();
+    feedbackStatus.textContent="Thank you! Your feedback has been sent.";
+
+  }catch(error){
+    feedbackStatus.textContent="Unable to send feedback. Please try again.";
   }
 });
 
+async function loadFeedback(){
+  if(!isAdmin) return;
 
-// ===============================
-// ADMIN FEEDBACK
-// ===============================
+  const list=$("adminFeedbackList");
+  list.innerHTML="";
 
-async function loadFeedback() {
-  const container = el("adminFeedbackList");
-  container.innerHTML = "";
+  try{
+    const snapshot=await getDocs(
+      query(collection(db,"feedback"),orderBy("createdAt","desc"))
+    );
 
-  try {
-    const snapshot = await getDocs(collection(db, "feedback"));
-
-    if (snapshot.empty) {
-      container.textContent = "No feedback received yet.";
+    if(snapshot.empty){
+      list.textContent="No feedback messages yet.";
       return;
     }
 
-    snapshot.forEach(item => {
-      const data = item.data();
+    snapshot.forEach(docSnap=>{
+      const data=docSnap.data();
+      const item=document.createElement("div");
+      item.className="item";
 
-      const card = document.createElement("div");
-      card.className = "record-card";
+      const name=document.createElement("strong");
+      name.textContent=safeText(data.name);
 
-      const name = document.createElement("h3");
-      name.textContent = data.name || "Visitor";
+      const message=document.createElement("p");
+      message.textContent=safeText(data.message);
 
-      const message = document.createElement("p");
-      message.textContent = data.message || "";
-
-      const remove = document.createElement("button");
-      remove.textContent = "Delete";
-
-      remove.onclick = async () => {
-        if (!confirm("Delete this feedback?")) return;
-
-        try {
-          await deleteDoc(doc(db, "feedback", item.id));
-          await loadFeedback();
-        } catch (error) {
-          alert(error.message);
+      const deleteBtn=document.createElement("button");
+      deleteBtn.className="action-btn delete-btn";
+      deleteBtn.textContent="Delete";
+      deleteBtn.addEventListener("click",async()=>{
+        if(confirm("Delete this feedback?")){
+          await deleteDoc(doc(db,"feedback",docSnap.id));
+          loadFeedback();
         }
-      };
+      });
 
-      card.append(name, message, remove);
-      container.appendChild(card);
+      item.append(name,message,deleteBtn);
+      list.appendChild(item);
     });
 
-  } catch (error) {
-    container.textContent = "Error: " + error.message;
+  }catch(error){
+    list.textContent="Unable to load feedback: "+error.message;
   }
 }
 
+onAuthStateChanged(auth,async user=>{
+  isAdmin=!!(
+    user &&
+    user.email===adminEmail &&
+    user.emailVerified
+  );
 
-// ===============================
-// AUTHENTICATION STATE
-// ===============================
-
-onAuthStateChanged(auth, async (user) => {
-  if (isAdmin(user)) {
-    loginStatus.textContent = "Admin logged in: " + user.email;
-    loginBtn.style.display = "none";
-    logoutBtn.style.display = "inline-block";
-    adminDashboard.style.display = "block";
+  if(isAdmin){
+    status.textContent="Admin logged in: "+user.email;
+    dashboard.hidden=false;
+    loginBtn.hidden=true;
+    logoutBtn.hidden=false;
 
     await loadDonations();
-    await renderAdminDonations();
-    await loadExpenses();
-    await loadAnnouncements();
     await loadFeedback();
 
-  } else {
-    adminDashboard.style.display = "none";
-    logoutBtn.style.display = "none";
-    loginBtn.style.display = "inline-block";
+  }else if(user){
+    dashboard.hidden=true;
+    status.textContent="This Google account is not authorised.";
+    loginBtn.hidden=true;
+    logoutBtn.hidden=false;
+    await loadDonations();
 
-    if (user) {
-      loginStatus.textContent = "This Google account is not authorized as admin.";
-    } else {
-      loginStatus.textContent = "Admin login required.";
-    }
+  }else{
+    dashboard.hidden=true;
+    status.textContent="Not logged in";
+    loginBtn.hidden=false;
+    logoutBtn.hidden=true;
+    await loadDonations();
   }
 });
 
-
-// ===============================
-// INITIAL WEBSITE DATA
-// ===============================
-
 loadDonations();
-loadExpenses();
-loadAnnouncements();
-loadLogo();
-
-
-// ===============================
-// JAVASCRIPT COMPLETE
-// ===============================
-        
 </script>
-        
+
 </body>
 </html>
