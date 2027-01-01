@@ -221,7 +221,7 @@ footer {
   const status = document.getElementById("loginStatus");
   const loginBtn = document.getElementById("loginBtn");
   const logoutBtn = document.getElementById("logoutBtn");
-
+const dashboard = document.getElementById("admin-dashboard");
   loginBtn.addEventListener("click", async () => {
     try {
       status.textContent = "Opening Google login...";
@@ -234,13 +234,16 @@ footer {
   onAuthStateChanged(auth, user => {
     if (user && user.email === adminEmail) {
       status.textContent = "Admin logged in: " + user.email;
+      dashboard.hidden = false;
       loginBtn.hidden = true;
       logoutBtn.hidden = false;
     } else if (user) {
+      dashboard.hidden = true;
       status.textContent = "This Google account is not authorised.";
       loginBtn.hidden = true;
       logoutBtn.hidden = false;
     } else {
+      dashboard.hidden = true;
       status.textContent = "Not logged in";
       loginBtn.hidden = false;
       logoutBtn.hidden = true;
@@ -252,6 +255,32 @@ footer {
   });
 </script>
 
+
+<!-- Admin Dashboard -->
+<section id="admin-dashboard" hidden>
+  <h2>Masjid Admin Dashboard</h2>
+  <p>Welcome to Ghaar-e-Hira Masjid Management</p>
+
+  <div class="card">
+    <h3>Donations</h3>
+    <p>Manage donation records</p>
+  </div>
+
+  <div class="card">
+    <h3>Expenses</h3>
+    <p>Manage masjid expenses</p>
+  </div>
+
+  <div class="card">
+    <h3>Gallery</h3>
+    <p>Manage construction photos</p>
+  </div>
+
+  <div class="card">
+    <h3>Announcements</h3>
+    <p>Publish masjid updates</p>
+  </div>
+</section>
 
 </body>
 </html>
