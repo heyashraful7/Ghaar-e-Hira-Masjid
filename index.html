@@ -7,7 +7,42 @@
 <meta name="theme-color" content="#071d35">
 <title>Ghaar-e-Hira Masjid | Choto Alliya</title>
 
-<style>
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #d5b46a;
+}
+
+.header-brand h1 {
+  font-size: 20px;
+}
+
+.menu-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #d5b46a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 25px;
+  cursor: pointer;
+}
+  <style>
 * {
   margin: 0;
   padding: 0;
@@ -118,20 +153,51 @@ footer {
   padding: 25px 15px;
   line-height: 1.8;
 }
-</style>
+.main-menu {
+  background: #103b63;
+  padding: 15px;
+  text-align: center;
+  border-top: 1px solid #d5b46a;
+}
+
+.main-menu[hidden] {
+  display: none;
+}
+
+.main-menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.main-menu a:hover {
+  color: #d5b46a;
+}
+  </style>
 </head>
 
 <body>
 
-<header>
-  <h1>🕌 Ghaar-e-Hira Masjid</h1>
-  <p>Choto Alliya, Tamulpur, Assam</p>
+<header class="site-header">
+  <div class="header-brand">
+    <img src="masjid-logo.png" alt="Ghaar-e-Hira Masjid Logo">
+    <div>
+      <h1>Ghaar-e-Hira Masjid</h1>
+      <p>Choto Alliya, Tamulpur, Assam</p>
+    </div>
+  </div>
+
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu">
+    ☰
+  </button>
 </header>
 
-<nav>
+<nav id="mainMenu" class="main-menu" hidden>
   <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#prayer">Prayer</a>
+  <a href="#about">About Masjid</a>
+  <a href="#prayer">Prayer Times</a>
   <a href="#contact">Contact</a>
 </nav>
 
@@ -300,6 +366,12 @@ donorForm.addEventListener("submit", async (e) => {
   } catch (error) {
     alert("Error: " + error.message);
   }
+});
+  const menuBtn = document.getElementById("menuBtn");
+const mainMenu = document.getElementById("mainMenu");
+
+menuBtn.addEventListener("click", () => {
+  mainMenu.hidden = !mainMenu.hidden;
 });
   logoutBtn.addEventListener("click", async () => {
     await signOut(auth);
