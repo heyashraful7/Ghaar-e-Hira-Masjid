@@ -197,6 +197,16 @@ footer {
     signOut
   } from
     "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA6UYwU0cMUwd9JKsm3-paXSey_y8nEACk",
@@ -209,6 +219,7 @@ footer {
   };
 
   const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
@@ -235,6 +246,7 @@ const dashboard = document.getElementById("admin-dashboard");
     if (user && user.email === adminEmail) {
       status.textContent = "Admin logged in: " + user.email;
       dashboard.hidden = false;
+      loadDonors();
       loginBtn.hidden = true;
       logoutBtn.hidden = false;
     } else if (user) {
@@ -249,7 +261,46 @@ const dashboard = document.getElementById("admin-dashboard");
       logoutBtn.hidden = true;
     }
   });
+async function loadDonors() {
+  donorList.innerHTML = "";
 
+  const snapshot = await getDocs(collection(db, "donations"));
+
+  snapshot.forEach((docSnap) => {
+    const donor = docSnap.data();
+
+    const item = document.createElement("p");
+    item.textContent = donor.name + " - ₹" + donor.amount;
+
+    donorList.appendChild(item);
+  });
+}
+  const donorForm = document.getElementById("donorForm");
+const donorList = document.getElementById("donorList");
+
+donorForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("donorName").value.trim();
+  const amount = Number(document.getElementById("donorAmount").value);
+
+  try {
+    await addDoc(collection(db, "donations"), {
+      name: name,
+      amount: amount,
+      createdAt: serverTimestamp()
+    });
+
+    const item = document.createElement("p");
+    item.textContent = name + " - ₹" + amount;
+    donorList.appendChild(item);
+
+    donorForm.reset();
+    alert("Donor added successfully!");
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
   logoutBtn.addEventListener("click", async () => {
     await signOut(auth);
   });
@@ -263,7 +314,17 @@ const dashboard = document.getElementById("admin-dashboard");
 
   <div class="card">
     <h3>Donations</h3>
-    <p>Manage donation records</p>
+    <form id="donorForm">
+  <input id="donorName" type="text"
+    placeholder="Donor Name" required>
+
+  <input id="donorAmount" type="number"
+    placeholder="Donation Amount (₹)" min="1" required>
+
+  <button type="submit">Add Donor</button>
+</form>
+
+<div id="donorList"></div>
   </div>
 
   <div class="card">
