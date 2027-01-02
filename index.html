@@ -305,6 +305,24 @@ footer a{color:#e7c477}
  #constructionList.media-slider,#galleryList.media-slider,#videoList.media-slider{max-height:62vh}
 }
 
+
+/* REMOVE OLD HORIZONTAL SLIDER ARROWS — KEEP VERTICAL SCROLL ONLY */
+.media-slider-wrap{
+  display:block!important;
+  width:100%;
+  margin-top:12px;
+}
+.media-slider-wrap>.slider-arrow{
+  display:none!important;
+}
+#constructionList.media-slider,
+#galleryList.media-slider,
+#videoList.media-slider{
+  width:100%;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  flex-direction:column!important;
+}
 </style>
 </head>
 
