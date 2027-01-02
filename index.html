@@ -323,6 +323,77 @@ footer a{color:#e7c477}
   overflow-y:auto!important;
   flex-direction:column!important;
 }
+
+/* PUBLIC REVIEWS: VERTICAL SCROLL AFTER ABOUT 2–3 CARDS */
+#publicReviews{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px;
+  max-height:min(58vh,430px);
+  min-height:110px;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:5px 10px 12px 2px;
+  margin-top:16px;
+  scroll-snap-type:y proximity;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) var(--bg);
+}
+#publicReviews>.review-item{
+  flex:0 0 auto;
+  width:100%;
+  scroll-snap-align:start;
+}
+#adminReviewsList{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  max-height:min(58vh,520px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:5px 10px 12px 2px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) var(--bg);
+}
+#adminReviewsList>.review-item{width:100%;flex:0 0 auto}
+#adminReviewsList textarea{
+  width:100%;min-height:75px;margin:8px 0;padding:11px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--bg);color:var(--text);font:inherit;
+}
+#adminReviewsBox h3{color:var(--accent);font-weight:800}
+.review-reply strong{color:#087a50}
+.review-reply p{margin-top:4px}
+
+/* Larger, bold, colourful three-line navigation menu */
+#mainNav a{
+  font-size:16px!important;
+  font-weight:800!important;
+  letter-spacing:.15px;
+  padding:12px 10px!important;
+  border-bottom:1px solid var(--border);
+  border-left:4px solid transparent;
+  border-radius:8px;
+  margin:3px 0;
+}
+#mainNav a:nth-child(6n+1){color:#087f5b}
+#mainNav a:nth-child(6n+2){color:#2563a6}
+#mainNav a:nth-child(6n+3){color:#a16207}
+#mainNav a:nth-child(6n+4){color:#7c3aed}
+#mainNav a:nth-child(6n+5){color:#0e7490}
+#mainNav a:nth-child(6n){color:#b45309}
+#mainNav a:hover,#mainNav a:focus-visible{
+  background:rgba(196,154,72,.12);
+  border-left-color:var(--accent);
+  text-decoration:none;
+}
+body.dark #mainNav a{filter:brightness(1.25)}
+@media(max-width:650px){
+  #publicReviews{max-height:390px}
+  #mainNav a{font-size:16px!important}
+}
+
 </style>
 </head>
 
@@ -721,6 +792,12 @@ footer a{color:#e7c477}
         <h3>Visitor Feedback & Replies</h3>
         <p class="muted">Read visitors' messages and reply as the masjid admin.</p>
         <div id="adminFeedbackList"><p class="muted">Feedback will appear here after admin login.</p></div>
+      </div>
+
+      <div class="card admin-feedback-card" style="margin-bottom:18px" id="adminReviewsBox">
+        <h3>Website Ratings & Reviews</h3>
+        <p class="muted">Reply to visitor ratings. Your reply will be visible publicly below that review.</p>
+        <div id="adminReviewsList"><p class="muted">Reviews will appear here after admin login.</p></div>
       </div>
 
       <div class="card" style="margin-bottom:18px">
@@ -2385,7 +2462,7 @@ async function loadPublicReviews() {
         <strong>${safe(r.name || "Visitor")}</strong>
         <div class="review-stars" aria-label="${Number(r.rating)||5} out of 5 stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</div>
         <p>${safe(r.message || "")}</p>
-        ${r.reply ? `<div class="review-reply"><strong>Masjid reply</strong><p>${safe(r.reply)}</p></div>` : ""}
+        ${r.reply ? `<div class="review-reply"><strong>Masjid Admin Reply</strong><p>${safe(r.reply)}</p></div>` : ""}
       </article>`).join("") || '<p class="muted">No reviews yet. Be the first to review.</p>';
   } catch(e) {
     console.error("Review load:",e);
@@ -2443,6 +2520,60 @@ async function loadAdminFeedback() {
   }
 }
 
+// ADMIN REPLIES TO PUBLIC WEBSITE REVIEWS
+async function loadAdminReviews() {
+  const host = $("adminReviewsList");
+  if (!host) return;
+  if (!currentUser || currentUser.email !== ADMIN_EMAIL || !currentUser.emailVerified) {
+    host.innerHTML = "";
+    return;
+  }
+  try {
+    const snap = await getDocs(collection(db, "reviews"));
+    const rows = snap.docs.map(d => ({id:d.id, ...d.data()}))
+      .sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+    host.innerHTML = rows.map(r => `
+      <article class="review-item">
+        <strong>${safe(r.name || "Visitor")}</strong>
+        <div class="review-stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</div>
+        <p>${safe(r.message || "")}</p>
+        ${r.reply ? `<div class="review-reply"><strong>Current public reply</strong><p>${safe(r.reply)}</p></div>` : ""}
+        <label for="review-reply-${safe(r.id)}">Admin reply</label>
+        <textarea id="review-reply-${safe(r.id)}" maxlength="1000" placeholder="Write a reply visible to all visitors...">${safe(r.reply || "")}</textarea>
+        <button class="btn btn-primary btn-small" type="button" data-review-reply="${safe(r.id)}">Save public reply</button>
+      </article>`).join("") || '<p class="muted">No website reviews yet.</p>';
+
+    host.querySelectorAll("[data-review-reply]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!currentUser || currentUser.email !== ADMIN_EMAIL || !currentUser.emailVerified) return;
+        const id = btn.dataset.reviewReply;
+        const field = $("review-reply-" + id);
+        const reply = field ? field.value.trim() : "";
+        btn.disabled = true;
+        try {
+          await updateDoc(doc(db, "reviews", id), {
+            reply,
+            repliedAt: serverTimestamp(),
+            repliedBy: currentUser.email
+          });
+          setMessage("reviewStatus", "Admin reply saved and published.");
+          await Promise.all([loadAdminReviews(), loadPublicReviews()]);
+          await logActivity("Replied to a website review");
+        } catch (err) {
+          console.error("Review reply save:", err);
+          alert("Could not save reply. Check that Firestore rules allow admin updates to reviews.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  } catch (err) {
+    console.error("Admin reviews load:", err);
+    host.innerHTML = '<p class="muted">Could not load reviews. Check admin read permission in Firestore.</p>';
+  }
+}
+
 // REFRESH ALL WEBSITE DATA
 // ======================================
 
@@ -2459,7 +2590,8 @@ async function refreshAll() {
     loadSettings(),
     loadActivity(),
     loadPublicReviews(),
-    loadAdminFeedback()
+    loadAdminFeedback(),
+    loadAdminReviews()
   ]);
 }
 
