@@ -580,7 +580,65 @@ $("saveLogoBtn").addEventListener("click",async()=>{
   const image=new Image();
   image.onload=async()=>{
    try{
-    async()=>{
+    await setDoc(doc(db,"settings","website"),{logoUrl:url},{merge:true});
+    $("siteLogo").src=url;
+    $("logoStatus").textContent="Website logo updated successfully!";
+   }catch(error){showError("logoStatus",error);}
+  };
+  image.onerror=()=>{$("logoStatus").textContent="Image link could not be opened. Check the URL.";};
+  image.src=url;
+ }catch(error){showError("logoStatus",error);}
+});
+
+$("resetLogoBtn").addEventListener("click",async()=>{
+ if(!isAdmin)return alert("Admin access required.");
+ if(!confirm("Restore the original logo?"))return;
+
+ try{
+  await setDoc(doc(db,"settings","website"),{logoUrl:originalLogo},{merge:true});
+  $("siteLogo").src=originalLogo;
+  $("logoUrl").value=originalLogo;
+  $("logoStatus").textContent="Original logo restored.";
+ }catch(error){showError("logoStatus",error);}
+});
+
+$("feedbackForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("feedbackName").value.trim();
+ const message=$("feedbackMessage").value.trim();
+ if(!name||!message)return;
+
+ $("feedbackStatus").textContent="Sending...";
+ try{
+  await addDoc(collection(db,"feedback"),{
+   name,message,createdAt:serverTimestamp()
+  });
+  $("feedbackForm").reset();
+  $("feedbackStatus").textContent="Thank you! Your feedback has been sent.";
+ }catch(error){showError("feedbackStatus",error);}
+});
+
+async function loadFeedback(){
+ if(!isAdmin)return;
+ const list=$("adminFeedbackList");
+ list.innerHTML="";
+
+ try{
+  const snap=await getDocs(query(collection(db,"feedback"),orderBy("createdAt","desc")));
+  if(snap.empty){list.textContent="No feedback messages yet.";return;}
+
+  snap.forEach(d=>{
+   const data=d.data();
+   const item=document.createElement("div");
+   item.className="item";
+   const name=document.createElement("strong");
+   name.textContent=safe(data.name);
+   const message=document.createElement("p");
+   message.textContent=safe(data.message);
+   const del=document.createElement("button");
+   del.className="action-btn delete-btn";
+   del.textContent="Delete";
+   del.addEventListener("click",async()=>{
     if(confirm("Delete this feedback?")){
      await deleteDoc(doc(db,"feedback",d.id));
      loadFeedback();
